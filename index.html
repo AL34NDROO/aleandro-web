@@ -7,7 +7,7 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
-    body{background:#000;color:#F9F48E;font-family:'Montserrat','Arial Black',sans-serif;font-weight:900;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow-x:hidden}
+    body{background:#000;color:#F9F48E;font-family:'Montserrat','Arial Black',sans-serif;font-weight:900;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow-x:hidden;position:relative}
     .hero{position:relative;width:100%;height:62vh;overflow:hidden;background:#000}
     .bg-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
     .top-bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px 20px;gap:10px}
@@ -24,13 +24,31 @@
     .sound-text{transition:.2s}
     .sound-btn.switching .sound-text{opacity:0;transform:translateY(-4px)}
     .number-tag{color:#F9F48E;font-size:25px;letter-spacing:-0.5px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-    .socials{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;padding:60px 15px 80px}
+
+    .plane-fly{
+      position:fixed;
+      width:220px;
+      pointer-events:none;
+      z-index:10;
+      mix-blend-mode:screen;
+      animation:takeoff 9s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    }
+    @keyframes takeoff{
+      0%{bottom:-120px;right:-240px;transform:scale(0.85);opacity:0}
+      10%{opacity:1}
+      85%{opacity:1}
+      100%{bottom:105vh;right:110vw;transform:scale(1.15);opacity:0}
+    }
+
+    .socials{position:relative;z-index:5;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;padding:60px 15px 80px}
     .socials a{color:#F9F48E;text-decoration:none;transition:.2s;display:flex;align-items:center}
     .socials a:hover{opacity:.75;transform:scale(1.1)}
   </style>
 </head>
 <body>
   <audio id="bg-music" loop><source src="Instagram_326583334.mp3" type="audio/mpeg"></audio>
+
+  <img src="1000137960.png" class="plane-fly" alt="">
 
   <div class="hero">
     <video class="bg-video" poster="1798579950585.jpg" autoplay loop muted playsinline>
@@ -79,6 +97,7 @@
   </script>
 </body>
 </html>
+ 
 
 
 
